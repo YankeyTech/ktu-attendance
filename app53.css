@@ -60,3 +60,59 @@ body.tch .tabs .btn{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;bor
 .msg:empty{display:none}
 body.adm #app{margin-top:6px}
 body.adm #app>.msg{margin:0 0 6px}
+/* the open-class action bar sits ABOVE the bottom tab bar (it used to cover it) */
+@media (max-width:700px){
+  body.tch .stickybar{bottom:calc(66px + env(safe-area-inset-bottom));z-index:55;padding:8px 10px;border-radius:14px 14px 0 0;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+  body.tch.hasbar main{padding-bottom:150px}
+  body.hasbar .a11y{bottom:150px}body.hasbar #toasts{bottom:150px}body.hasbar .kchat{bottom:210px}
+}
+@media (min-width:701px){body.tch .ttabs{top:46px}}
+
+/* ================= App theme: livelier colours, soft cards, gradient buttons ================= */
+:root{
+  --blue:#1f5fd6;--blue2:#0e9ab5;--on-blue:#fff;--ink:#14213a;--mut:#5d6b82;--paper:#eef2f9;--card:#fff;--line:#e0e7f2;
+  --ok:#119a69;--warn:#b86a00;--bad:#d0362e;--gold:#ffb81c;--sign:#0f2238;
+  --grad:linear-gradient(135deg,#1f5fd6 0%,#0e9ab5 100%);--shadow:0 2px 6px rgba(20,40,90,.06),0 10px 28px rgba(20,40,90,.08);
+}
+@media (prefers-color-scheme:dark){:root{--blue:#6aa5ff;--blue2:#38c3d8;--on-blue:#06101e;--ink:#e8eefb;--mut:#a2b0c8;--paper:#0a1220;--card:#131e31;--line:#223149;--ok:#43d19b;--warn:#f0b050;--bad:#ff8a80;--grad:linear-gradient(135deg,#2c6fe0 0%,#14869f 100%);--shadow:0 2px 6px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.3)}}
+body{background:var(--paper)}
+.card,body.adm .card,body.tch .card{border:0!important;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.card h2::before,body.adm h2::before,body.tch h2::before{background:var(--grad)!important}
+/* buttons */
+.btn,button.btn,a.btn{border:0;background:var(--grad);color:#fff;font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--blue) 32%,transparent);text-shadow:none}
+.btn:not(:disabled):hover{filter:brightness(1.06)}
+.btn.quiet,button.btn.quiet,a.btn.quiet{background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue);box-shadow:none;border:0}
+.btn.quiet:not(:disabled):hover{background:color-mix(in srgb,var(--blue) 18%,var(--card))}
+.btn.danger,.btn.quiet.danger{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);box-shadow:none;border:0}
+.btn.ok,.decide .btn.ok{background:linear-gradient(135deg,#119a69,#25b784);color:#fff}
+.btn.bad,.decide .btn.bad{background:linear-gradient(135deg,#d0362e,#e5604f);color:#fff}
+.btn:disabled{box-shadow:none}
+/* fields */
+input,select,textarea{background:color-mix(in srgb,var(--blue) 4%,var(--card));border:1.5px solid var(--line);border-radius:12px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent);outline:0}
+/* header */
+body.adm .top,body.tch .top,.top{background:var(--grad)!important;box-shadow:0 6px 20px color-mix(in srgb,var(--blue) 35%,transparent)!important;clip-path:none!important}
+@media (max-width:700px){body.adm .top,body.tch .top{border-radius:0 0 20px 20px!important}}
+/* lecturer bottom tab bar: floating app dock */
+@media (max-width:700px){
+  body.tch .ttabs{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:22px;border:0;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(15,35,80,.22);padding:6px}
+  body.tch .stickybar{left:10px;right:10px;bottom:calc(80px + env(safe-area-inset-bottom));border-radius:18px;border:0;box-shadow:0 8px 24px rgba(15,35,80,.2)}
+  body.adm .anav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:22px;border:0;box-shadow:0 8px 28px rgba(15,35,80,.22)}
+}
+.ttabs button.on,body.adm .anav .on,.anav button.on{background:var(--grad)!important;color:#fff!important;box-shadow:0 4px 12px color-mix(in srgb,var(--blue) 40%,transparent)}
+body.adm .tabs .on{background:var(--grad)!important;color:#fff!important}
+body.adm #app>.tabs{background:var(--card);border:0;box-shadow:var(--shadow)}
+/* tiles, badges, chips */
+.stats div{border:0!important;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 9%,var(--card)),var(--card));box-shadow:inset 0 0 0 1px var(--line)}
+.stats b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge.on{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}
+.chip{background:color-mix(in srgb,var(--blue) 12%,var(--card));border:0;color:var(--blue)}
+.seg{border:0;background:color-mix(in srgb,var(--blue) 8%,var(--card));border-radius:14px;padding:3px}
+.seg button{border-radius:11px}.seg button.on{background:var(--grad);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--blue) 35%,transparent)}
+.reqbox{background:color-mix(in srgb,var(--warn) 6%,var(--card))}
+.table-wrap{border:0!important;box-shadow:inset 0 0 0 1px var(--line)}
+th{background:color-mix(in srgb,var(--blue) 7%,var(--card))!important;color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+.rptc{border-radius:20px;box-shadow:0 20px 60px rgba(8,20,50,.4);border:0}
+.rpt{backdrop-filter:blur(3px)}
+.waitbox{border:0;box-shadow:var(--shadow)}
+a{color:var(--blue)}

@@ -837,7 +837,7 @@ async function manageClass(s) {
       Object.assign(s, { course: q("mcCourse").value.trim(), academic_year: q("mcYear").value.trim() || null, semester: q("mcSem").value || null, radius_m: Number(q("mcRad").value), owner: q("mcOwn").value }); if (!s.combined) { s.programme = q("mcProg").value || null; s.level = q("mcLevel").value || null; }
       msg.className = "msg ok"; msg.textContent = "Saved. If you moved the class to another lecturer, their class roll stays with the old lecturer, so upload or copy it for them.";
     });
-    const ep = el("button", "btn quiet"); ep.type = "button"; ep.textContent = s.combined ? "Change combined groups / programme" : "Change programme / make it combined";
+    const ep = el("button", "btn quiet"); ep.type = "button"; ep.textContent = s.combined ? "Change course, programme or groups" : "Change course or programme";
     ep.addEventListener("click", () => editClassProgramme(s, () => { draw(); }));
     box.append(save, ep, msg);
     { const lv = el("a", "btn quiet"); lv.href = "teacher.html?open=" + encodeURIComponent(s.id); lv.target = "_blank"; lv.rel = "noopener"; lv.textContent = "Open the live class screen"; lv.style.cssText = "display:block;text-align:center;text-decoration:none;margin:10px 0"; box.appendChild(lv); }

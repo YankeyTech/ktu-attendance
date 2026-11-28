@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest-teacher.webmanifest"><meta name="theme-color" content="#004c84"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="KTU Check-in"><link rel="apple-touch-icon" href="icons/app-apple.png"><link rel="icon" type="image/png" href="icons/app-192.png">
 <title>Lecturer | KTU check-in</title>
 <link rel="stylesheet" href="style.css?v=17">
-<link rel="stylesheet" href="extra.css?v=55">
+<link rel="stylesheet" href="extra.css?v=55"><link rel="stylesheet" href="app53.css?v=1">
 </head>
 <body class="tch">
 <main>
@@ -112,6 +112,7 @@
         <button id="projBtn" class="btn quiet" type="button">Projector mode</button>
         <button id="pdfSheet" class="btn quiet nota" type="button">Print attendance sheet</button>
         <button id="repeat" class="btn quiet" type="button">Repeat this class</button>
+        <button id="editProg" class="btn quiet" type="button">Change programme</button>
         <button id="delClass" class="btn quiet danger" type="button">Delete this class</button>
         <button id="endchk" class="btn quiet" type="button" hidden>Open end-of-class check</button>
       </div>
@@ -234,6 +235,7 @@
       <button id="phAllow" class="btn" type="button">Allow this student</button>
       <button id="phReject" class="btn quiet danger" type="button">Reject</button>
     </div>
+    <button id="phAll" class="btn quiet" type="button" style="width:100%;margin-top:8px" hidden>Allow everyone waiting</button>
     <p id="phMore" class="note"></p>
     <button id="phLater" class="btn quiet" type="button" style="width:100%">Decide later</button>
   </div>
@@ -273,6 +275,6 @@
 <script src="chat.js?v=1"></script>
 <script src="shared.js?v=32"></script>
 <script src="programmes.js"></script>
-<script src="teacher.js?v=48"></script><script src="teacher2.js?v=2"></script><script src="ui49.js?v=6"></script>
+<script src="edit53.js?v=1"></script><script src="teacher.js?v=49"></script><script src="teacher2.js?v=2"></script><script src="ui49.js?v=6"></script>
 </body>
 </html>

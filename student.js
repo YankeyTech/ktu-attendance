@@ -216,8 +216,9 @@ $("f").addEventListener("submit", async (e) => {
   $("go").disabled = true; $("again").hidden = true;
   setStep(0); say("Getting your location…");
   try {
-    const pos = await getPosition();
-    setStep(1); say("Checking in…");
+    const noLoc = skipLoc; skipLoc = false;
+    const pos = noLoc ? { coords: { latitude: null, longitude: null, accuracy: null } } : await getPosition();
+    setStep(1); say(noLoc ? "Asking your lecturer to approve…" : "Checking in…");
     const code = $("code").value.trim().toUpperCase();
     const idx = $("idx").value.trim();
     const { data, retried } = await rpcRetry("check_in", {
@@ -235,12 +236,17 @@ $("f").addEventListener("submit", async (e) => {
     });
     if (!data.ok && retried && /already checked in/i.test(data.error)) { setStep(-1); say("Your first attempt already went through, so you are checked in. Ask your lecturer if you are unsure.", "ok"); return; }
     if (!data.ok && data.pending) { setStep(-1); lastCtx = { code, idx }; try { localStorage.setItem("ktu_idx", idx); localStorage.setItem("ktu_prog", $("prog").value); localStorage.setItem("ktu_name", $("name").value.trim()); localStorage.setItem("ktu_lvl", $("lvl").value); } catch (e3) {} startWaiting(code, idx, data); return; }
+    if (!data.ok && /Location is required/i.test(data.error)) showLocHelp();
     if (!data.ok) { if (/screen code/i.test(data.error)) pass = null; setStep(-1); say(data.error, "bad"); $("again").hidden = false; }
     else {
       try { localStorage.setItem("ktu_idx", idx); localStorage.setItem("ktu_prog", $("prog").value); localStorage.setItem("ktu_name", $("name").value.trim()); localStorage.setItem("ktu_lvl", $("lvl").value); } catch (e2) {}
       lastCtx = { code, idx }; setStep(2); showDone(data);
     }
   } catch (err) {
+    // Location is off, blocked or unavailable: ask the lecturer/admin to decide instead of stopping the student.
+    if (err && !err.message && (err.code === 1 || err.code === 2 || err.code === 3 || err.code === 0) && !skipLoc) {
+      skipLoc = true; if (err.code === 1) showLocHelp(); $("go").disabled = false; $("f").requestSubmit ? $("f").requestSubmit() : $("go").click(); return;
+    }
     say(err && err.message ? err.message : (LOCATION_ERRORS[err && err.code] || "Something went wrong. Try again."), "bad");
     if (err && err.code === 1) showLocHelp();
     setStep(-1); $("again").hidden = false;
@@ -250,13 +256,13 @@ $("f").addEventListener("submit", async (e) => {
 });
 
 // ---- Waiting for the lecturer or admin to decide (outside the class area, or a phone used twice) ----
-let waitTimer = null, waitCtx = null;
+let waitTimer = null, waitCtx = null, skipLoc = false;
 function stopWaiting() { clearTimeout(waitTimer); waitTimer = null; waitCtx = null; const w = $("waitBox"); if (w) w.remove(); }
 function startWaiting(code, idx, info) {
   stopWaiting();
   let box = document.createElement("div"); box.id = "waitBox"; box.className = "waitbox"; box.setAttribute("role", "status"); box.setAttribute("aria-live", "polite");
   const sp = document.createElement("div"); sp.className = "spin"; sp.setAttribute("aria-hidden", "true");
-  const h = document.createElement("b"); h.textContent = info.reason === "outside" ? "Waiting for your lecturer to approve" : "Waiting for approval";
+  const h = document.createElement("b"); h.textContent = info.reason === "outside" || info.reason === "nolocation" ? "Waiting for your lecturer to approve" : "Waiting for approval";
   const p = document.createElement("p"); p.textContent = info.error || "Your lecturer has been alerted.";
   const n = document.createElement("p"); n.className = "note"; n.textContent = "This page updates by itself and will show your check-in as soon as it is approved.";
   const tm = document.createElement("p"); tm.className = "note"; tm.id = "waitTime";

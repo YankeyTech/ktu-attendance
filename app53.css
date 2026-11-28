@@ -1,0 +1,62 @@
+/* app53.css: compact, app-style layout for the admin and lecturer pages (loaded last). */
+body.adm,body.tch{font-size:15px;line-height:1.4}
+/* slim sticky title bar */
+body.adm .top,body.tch .top{position:sticky;top:0;z-index:40;margin:0 -12px 8px;padding:8px 14px;min-height:46px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;border-radius:0!important;box-shadow:0 2px 10px rgba(10,30,50,.22)}
+body.adm .top h1,body.tch .top h1{font-size:1.05rem;margin:0;line-height:1.2;white-space:nowrap}
+body.adm .top h1::after,body.tch .top h1::after{display:none}
+body.adm .top p,body.tch .top p{margin:0;font-size:.78rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.adm .top a,body.tch .top a{margin:0 0 0 auto}
+body.adm main,body.tch main{padding:0 12px 20px;max-width:1280px}
+/* tighter cards */
+body.adm .card,body.tch .card{padding:12px;margin-bottom:10px;border-radius:12px;box-shadow:0 1px 3px rgba(10,30,50,.07)}
+body.adm h2,body.tch h2{font-size:1rem;margin:0 0 8px}
+body.adm h3,body.tch h3{font-size:.95rem;margin:0 0 6px}
+body.adm .reqbox,body.tch .reqbox{margin:8px 0;padding:10px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px}
+body.adm label,body.tch label{margin:8px 0 3px;font-size:.85rem}
+body.adm input,body.adm select,body.adm textarea,body.tch input,body.tch select,body.tch textarea{padding:8px 10px;font-size:.92rem;border-radius:9px}
+body.adm .btn,body.tch .btn{min-height:38px;padding:7px 12px;font-size:.9rem;border-radius:10px}
+body.adm .note,body.tch .note{font-size:.8rem;margin:4px 0}
+body.adm .stats,body.tch .stats{gap:8px;margin:8px 0}
+body.adm .stats div,body.tch .stats div{padding:8px 10px}
+body.adm .stats b,body.tch .stats b{font-size:1.45rem}
+/* filter bars become tidy grids instead of one control per line */
+body.adm .bar,body.tch .bar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0;align-items:end}
+body.adm .bar>*,body.tch .bar>*{min-width:0;width:100%;margin:0}
+body.adm .bar>input[type=search],body.adm .bar>input:first-child,body.tch .bar>input:first-child{grid-column:1/-1}
+body.adm .bar label,body.tch .bar label{display:flex;flex-direction:column;gap:3px}
+body.adm .row,body.tch .row{gap:8px}
+body.adm .table-wrap,body.tch .table-wrap{max-height:62vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px}
+body.adm th,body.tch th{position:sticky;top:0;z-index:2;background:var(--card)}
+/* scrolling */
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+.tabs,.anav{overscroll-behavior:contain}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 45%,transparent) transparent}
+/* lecturer tabs: one scrolling pill row */
+body.tch .tabs{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:6px;position:sticky;top:46px;z-index:30;background:var(--paper);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+body.tch .tabs::-webkit-scrollbar{display:none}
+body.tch .tabs .btn{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;border-radius:999px;min-height:36px}
+/* phones: more room, content clears the bottom bar */
+@media (max-width:700px){
+  body.adm main,body.tch main{padding:0 8px 84px}
+  body.adm .top,body.tch .top{margin:0 -8px 6px;padding:8px 12px}
+  body.adm .top p,body.tch .top p{display:none}
+  body.adm .card,body.tch .card{padding:10px;border-radius:12px}
+  body.adm .bar,body.tch .bar{grid-template-columns:1fr 1fr}
+  body.adm .bar>.btn,body.tch .bar>.btn{grid-column:auto}
+  body.adm .stats,body.tch .stats{grid-template-columns:repeat(2,1fr)}
+  .rptc{max-height:88vh;overflow:auto;border-radius:16px 16px 0 0}
+  .btn,button{min-height:42px}
+}
+/* desktop: slimmer sidebar, content uses the screen */
+@media (min-width:900px){
+  body.adm main{max-width:1500px}
+  body.adm #app{grid-template-columns:200px minmax(0,1fr)!important;gap:12px}
+  body.adm #app>.tabs{top:56px;max-height:calc(100vh - 68px);overflow:auto;padding:6px;gap:2px}
+  body.adm .tabs .btn.quiet,body.adm .tabs a.btn{min-height:34px;padding:0 10px;font-size:.88rem;border-radius:8px}
+  body.tch main{max-width:1180px}
+  body.tch #live .tabs{max-width:100%}
+}
+@media (min-width:1500px){body.adm,body.tch{font-size:16px}}
+.msg:empty{display:none}
+body.adm #app{margin-top:6px}
+body.adm #app>.msg{margin:0 0 6px}

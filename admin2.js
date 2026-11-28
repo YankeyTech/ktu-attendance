@@ -392,13 +392,14 @@ function help45() {
   const seen = new Set(); let showing = null, busy = false;
   const courseOf = (id) => { const c = (typeof classes !== "undefined" ? classes : []).find((x) => x.id === id); return c ? (c.course || "a class") : "a class"; };
   function why(b) {
+    if (b.reason === "nolocation") return "has LOCATION TURNED OFF, so the app cannot tell if they are in class.";
     if (b.reason === "outside") return "is OUTSIDE the class area" + (b.distance_m != null ? " (about " + Math.round(b.distance_m) + " m away)" : "") + ".";
     return "used a phone that " + (b.device_name || "another student") + (b.device_index ? " (" + b.device_index + ")" : "") + " already used" + (b.in_range === false ? ", and is OUTSIDE the class area" : "") + ".";
   }
   function popup(b, more) {
     if (showing) return;
     const ov = el("div", "rpt decide"), box = el("div", "rptc"); box.style.width = "min(460px,100%)"; ov.appendChild(box); showing = ov;
-    const h = el("h3"); h.textContent = b.reason === "outside" ? "Student outside the class area" : "Same phone, different student";
+    const h = el("h3"); h.textContent = b.reason === "outside" ? "Student outside the class area" : b.reason === "nolocation" ? "Student's location is off" : "Same phone, different student";
     const who = el("p", "dwho"); const nb = el("b"); nb.textContent = (b.student_name || b.index_number) + " (" + b.index_number + ")"; who.append(nb);
     const info = el("p"); info.textContent = "Class: " + courseOf(b.session_id) + ". This student " + why(b) + " " + [b.programme, b.level].filter(Boolean).join(", ");
     const hint = el("p", "note"); hint.textContent = "Allow marks them present. Their phone updates by itself and shows the checked-in message." + (more ? " " + more + " more waiting." : "");
@@ -407,7 +408,9 @@ function help45() {
     const ok = el("button", "btn ok"); ok.type = "button"; ok.textContent = "Allow";
     const no = el("button", "btn bad"); no.type = "button"; no.textContent = "Reject";
     const later = el("button", "btn quiet"); later.type = "button"; later.textContent = "Decide later";
-    row.append(ok, no, later); box.append(h, who, info, hint, msg, row);
+    row.append(ok, no, later);
+    if (more) { const all = el("button", "btn quiet"); all.type = "button"; all.textContent = "Allow all " + (more + 1) + " waiting"; all.style.cssText = "grid-column:1/3"; all.addEventListener("click", async () => { all.disabled = true; const r = await sb.rpc("resolve_all_blocked", { p_session: null, p_allow: true }); toast(r.error ? r.error.message : "Allowed " + ((r.data && r.data.count) || 0) + " student(s)."); close(); try { if (typeof load === "function") await load(); } catch (e) { /* ignore */ } poll(); }); row.insertBefore(all, later); }
+    box.append(h, who, info, hint, msg, row);
     const close = () => { ov.remove(); showing = null; };
     const decide = async (allow) => {
       ok.disabled = no.disabled = true; msg.textContent = "Saving..."; msg.className = "msg";

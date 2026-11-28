@@ -257,7 +257,7 @@ function openSession(s) {
   loadAttendance();
   $("qrBox").hidden = !s.rotating;
   $("pinBox").hidden = !s.rotating;
-  $("delClass").hidden = role === "assistant";
+  $("delClass").hidden = role === "assistant"; $("editProg").hidden = role === "assistant";
   $("endchk").hidden = !s.two_point; $("endchk").textContent = s.end_open ? "Close end-of-class check" : "Open end-of-class check (10 min)";
   lastWin = -1; if (qrTimer) clearInterval(qrTimer); qrTimer = setInterval(tickQr, 1000); tickQr();
   syncClock().then(() => { lastWin = -1; tickQr(); });
@@ -298,6 +298,7 @@ async function loadBlocked() {
   showPhonePop(); renderPhoneAlerts(); updateAlerts();
 }
 function phoneText(b) {
+  if (b.reason === "nolocation") return "but their LOCATION IS OFF, so the app cannot tell if they are in class. " + (b.programme || "") + (b.level ? ", " + b.level : "") + ".";
   if (b.reason === "outside") return "but they are OUTSIDE the class area" + (b.distance_m != null ? " (about " + Math.round(b.distance_m) + " m away)" : "") + ". " + (b.programme || "") + (b.level ? ", " + b.level : "") + ".";
   return "on the same phone that " + (b.device_name || "another student") + (b.device_index ? " (" + b.device_index + ")" : "") + " already used. They are " + (b.in_range === false ? "OUTSIDE the class area" : "inside the class area") + (b.distance_m != null ? " (about " + Math.round(b.distance_m) + " m away)" : "") + ". " + (b.programme || "") + (b.level ? ", " + b.level : "") + ".";
 }
@@ -307,7 +308,8 @@ function showPhonePop() {
   if (!phoneQ.length || phoneHidden || adminHandles()) { pop.hidden = true; return; }
   const b = phoneQ[0];
   $("phWho").textContent = (b.student_name || b.index_number) + "  (" + b.index_number + ")";
-  $("phTitle").textContent = b.reason === "outside" ? "Student outside the class area" : "Same phone, different student";
+  $("phTitle").textContent = b.reason === "outside" ? "Student outside the class area" : b.reason === "nolocation" ? "Student's location is off" : "Same phone, different student";
+  $("phAll").hidden = phoneQ.length < 2;
   $("phInfo").textContent = "is trying to check in " + phoneText(b);
   $("phMore").textContent = phoneQ.length > 1 ? phoneQ.length - 1 + " more waiting in the Alerts tab." : "You can also decide later in the Alerts tab.";
   pop.hidden = false;
@@ -323,6 +325,7 @@ function renderPhoneAlerts() {
   const pend = phoneAll.filter((b) => b.status === "pending"), done = phoneAll.filter((b) => b.status !== "pending");
   $("phoneBox").hidden = !pend.length; $("phoneN").textContent = pend.length;
   const L = $("phoneList"); L.textContent = "";
+  if (pend.length > 1 && !adminHandles()) { const bar = document.createElement("div"); bar.className = "rvall"; bar.append(rvBtn("Allow all " + pend.length, "ok", () => decideAll(true)), rvBtn("Reject all", "bad", () => decideAll(false))); L.appendChild(bar); }
   for (const b of pend) {
     const row = document.createElement("div"); row.className = "rvrow";
     const info = document.createElement("div"); info.className = "rvinfo";
@@ -337,6 +340,11 @@ function renderPhoneAlerts() {
   const D = $("phoneDone"); D.textContent = ""; $("phoneHist").hidden = !done.length;
   for (const b of done) { const p = document.createElement("p"); p.className = "note"; p.textContent = (b.student_name || b.index_number) + " (" + b.index_number + "): " + (b.status === "allowed" ? "allowed" : "rejected"); D.appendChild(p); }
 }
+async function decideAll(allow) {
+  if (!current) return; const { data, error } = await sb.rpc("resolve_all_blocked", { p_session: current.id, p_allow: allow });
+  toast(error ? "Could not save: " + error.message : (allow ? "Allowed " : "Rejected ") + ((data && data.count) || 0) + " student(s)."); await loadBlocked(); loadAttendance();
+}
+$("phAll").addEventListener("click", () => decideAll(true));
 $("phAllow").addEventListener("click", () => decidePhone(true));
 $("phReject").addEventListener("click", () => decidePhone(false));
 $("phLater").addEventListener("click", () => { phoneHidden = true; showPhonePop(); toast("Saved in the Alerts tab. Come back to it any time."); });
@@ -1223,6 +1231,7 @@ $("repeatLast").addEventListener("click", async () => {
   fillFrom(data[0]);
 });
 $("repeat").addEventListener("click", () => { if (current) fillFrom(current); });
+$("editProg").addEventListener("click", () => { if (!current) return; if (current.locked) return toast("This class is locked by the admin."); editClassProgramme(current, () => { openSession(current); loadSessions(); }); });
 $("delClass").addEventListener("click", async () => {
   if (!current || role === "assistant") return;
   const s = current;

@@ -539,7 +539,7 @@ function help45() {
   const out = el("p", "msg"); out.setAttribute("role", "status");
   const sh = el("h3"); sh.textContent = "Student accounts"; sh.style.marginTop = "14px";
   const q = el("input"); q.placeholder = "Search name, index or email"; const list = el("div", "farbox");
-  card.append(h3, status, how, ta, file, row, out, sh, q, list); host.appendChild(card);
+  card.append(h3, status, how, ta, file, row, out); host.appendChild(card);
   let accounts = [];
   const say2 = (n, t, c) => { n.textContent = t; n.className = "msg " + (c || ""); };
   async function counts() {

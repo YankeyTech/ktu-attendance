@@ -1,0 +1,132 @@
+/* app62.css: premium app look for the lecturer and admin pages (same identity as the student app). Loaded last. */
+:root{
+  --blue:#1b7a5e;--blue2:#2aa384;--on-blue:#fff;--ink:#13201c;--mut:#5f6f69;--paper:#f6f3ec;--card:#fff;--line:#e7e1d3;
+  --ok:#17a06a;--warn:#c47a00;--bad:#d9433b;--gold:#ffb84d;--navy:#0e2a24;
+  --grad:linear-gradient(135deg,#0e2a24 0%,#17604c 100%);--shadow:0 1px 2px rgba(14,42,36,.05),0 8px 22px rgba(14,42,36,.07);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#3fc79c;--blue2:#2aa384;--on-blue:#06130f;--ink:#e9f2ee;--mut:#9db0a8;--paper:#0c1411;--card:#131d19;--line:#24312c;--ok:#4fd6a0;--warn:#f0b050;--bad:#ff8a80;--navy:#0b1613;--grad:linear-gradient(135deg,#0b1613 0%,#12493a 100%);--shadow:none}}
+:root[data-theme="dark"]{--blue:#3fc79c;--blue2:#2aa384;--on-blue:#06130f;--ink:#e9f2ee;--mut:#9db0a8;--paper:#0c1411;--card:#131d19;--line:#24312c;--ok:#4fd6a0;--warn:#f0b050;--bad:#ff8a80;--navy:#0b1613;--grad:linear-gradient(135deg,#0b1613 0%,#12493a 100%);--shadow:none}
+
+html,body{background:var(--paper);color:var(--ink)}
+body.adm,body.tch{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
+html{overscroll-behavior-y:contain;-webkit-text-size-adjust:100%}
+
+/* ---- title bar: calm ink band ---- */
+body.adm .top,body.tch .top,.top{background:var(--grad)!important;box-shadow:none!important;border-radius:0 0 22px 22px!important;color:#fff}
+body.adm .top h1,body.tch .top h1{font-size:1.05rem;font-weight:800;letter-spacing:-.2px}
+
+/* ---- panels ---- */
+body.adm .card,body.tch .card,body.adm section.card,body.tch section.card{background:var(--card);border:1px solid var(--line)!important;border-radius:20px;box-shadow:var(--shadow);padding:16px}
+body.adm h2,body.tch h2{font-size:1.15rem;font-weight:800;letter-spacing:-.3px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+body.adm .card h2::before,body.tch .card h2::before,body.adm h2::before,body.tch h2::before{content:"";width:6px;height:18px;border-radius:4px;background:var(--gold)!important;flex:none}
+body.adm h3,body.tch h3{font-size:.98rem;font-weight:800}
+body.adm .reqbox,body.tch .reqbox{background:color-mix(in srgb,var(--gold) 10%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-left:5px solid var(--gold);border-radius:16px}
+.reqbox.u45{background:color-mix(in srgb,var(--blue) 6%,var(--card));border-left-color:var(--blue)}
+.note,.msg{color:var(--mut)}
+
+/* ---- buttons ---- */
+.btn,button.btn,a.btn{background:var(--blue)!important;color:var(--on-blue)!important;border:0;border-radius:14px;font-weight:700;box-shadow:none!important;min-height:44px}
+.btn:not(:disabled):active{transform:scale(.98)}
+.btn.quiet,button.btn.quiet,a.btn.quiet{background:color-mix(in srgb,var(--blue) 11%,var(--card))!important;color:var(--blue)!important}
+.btn.danger,.btn.quiet.danger{background:color-mix(in srgb,var(--bad) 12%,var(--card))!important;color:var(--bad)!important}
+.btn.ok,.decide .btn.ok{background:var(--ok)!important;color:#fff!important}
+.btn.bad,.decide .btn.bad{background:var(--bad)!important;color:#fff!important}
+.btn:disabled{opacity:.5}
+.btn.big,#start{min-height:52px;font-size:1rem}
+
+/* ---- fields ---- */
+input,select,textarea{background:var(--card)!important;border:1.5px solid var(--line)!important;border-radius:14px;color:var(--ink);min-height:46px;box-sizing:border-box}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)!important}
+label{font-weight:700;color:var(--ink)}
+input[type=checkbox],input[type=radio]{min-height:0}
+
+/* ---- numbers / tiles ---- */
+body.adm .stats,body.tch .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin:10px 0}
+.stats div,body.adm .stats>div{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:inset 0 4px 0 var(--blue)!important;border-radius:16px;padding:14px 14px 12px}
+body.adm .stats>div:nth-child(4n+2){box-shadow:inset 0 4px 0 var(--gold)!important}body.adm .stats>div:nth-child(4n+3){box-shadow:inset 0 4px 0 var(--blue2)!important}body.adm .stats>div:nth-child(4n){box-shadow:inset 0 4px 0 #8f7bd6!important}
+.stats b{background:none!important;-webkit-text-fill-color:currentColor;color:var(--ink)!important;font-size:1.7rem;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.stats span{color:var(--mut);font-size:.8rem}
+.badge.on{background:var(--gold);color:var(--navy);font-weight:800}
+.chip,.fchip{border-radius:999px}
+.seg{background:color-mix(in srgb,var(--mut) 12%,var(--card));border-radius:16px;padding:4px}
+.seg button{border-radius:12px;min-height:40px}.seg button.on{background:var(--navy);color:#fff;box-shadow:none}
+th{background:color-mix(in srgb,var(--mut) 10%,var(--card))!important}
+.table-wrap{border:1px solid var(--line)!important;border-radius:16px;box-shadow:none!important}
+
+/* ---- bottom docks (lecturer .ttabs, admin .anav): flat, full width, no gap ---- */
+@media (max-width:700px){
+  body.tch .ttabs,.anav{left:0!important;right:0!important;bottom:0!important;border:0!important;border-radius:22px 22px 0 0!important;background:var(--navy)!important;backdrop-filter:none!important;box-shadow:0 -6px 24px rgba(14,42,36,.25)!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;gap:4px}
+  body.tch .ttabs button,.anav button{color:rgba(255,255,255,.72)!important;border-radius:16px;min-height:52px}
+  body.tch .ttabs button.on,.anav button.on,.ttabs button.on,.anav .on{background:var(--gold)!important;color:var(--navy)!important;box-shadow:none!important}
+  body.tch .ttabs button:hover,.anav button:hover{background:rgba(255,255,255,.08)}
+  body.tch .ttabs button.on:hover{background:var(--gold)!important}
+  body.tch .stickybar{left:0!important;right:0!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;border-radius:18px 18px 0 0!important;background:var(--card);border:0;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(14,42,36,.12)!important}
+  body.adm,body.tch{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.adm main,body.tch main{padding:0 12px 24px}
+  body.adm .top,body.tch .top{margin:0 -12px 10px}
+  body.adm .table-wrap,body.tch .table-wrap{max-height:none}
+  body.adm .card,body.tch .card{padding:14px;border-radius:18px}
+  body.adm .row .btn,body.tch .row .btn{flex:1 1 140px}
+}
+.asheet-b{background:var(--card)}.asheet-g button{background:var(--card);border-color:var(--line);border-radius:18px}.asheet-g button.on{background:var(--navy);color:#fff}
+.rptc{border-radius:24px;border:0}
+
+/* ---- desktop sidebar / tabs ---- */
+body.adm #app>.tabs{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:20px;box-shadow:var(--shadow)!important;padding:8px}
+body.adm .tabs .btn.quiet,body.adm .tabs a.btn,body.tch .tabs .btn.quiet{background:transparent!important;color:var(--ink)!important;border-radius:12px;min-height:40px;justify-content:flex-start}
+body.adm .tabs .btn.quiet:hover,body.tch .tabs .btn.quiet:hover{background:color-mix(in srgb,var(--blue) 10%,var(--card))!important}
+body.adm .tabs .btn.on,body.adm .tabs .on,body.tch .tabs .btn.on{background:var(--navy)!important;color:#fff!important}
+body.tch .tabs{background:var(--paper)}
+
+/* ---- floating helpers must never cover content ---- */
+.a11y{background:var(--card);border-color:var(--line);color:var(--ink)}
+
+/* ================= In-app mode (opened inside the phone app) ================= */
+html.inapp .a11y,html.inapp .a11ymenu,html.inapp .pwa-install,html.inapp .totop{display:none!important}
+html.inapp body.adm .top,html.inapp body.tch .top{background:none!important;min-height:0;height:0;padding:0!important;margin:0!important;overflow:visible;box-shadow:none!important;border-radius:0!important}
+html.inapp .top h1,html.inapp .top p,html.inapp .top>a{display:none!important}
+html.inapp .hsearch{position:fixed!important;top:8px;right:12px;z-index:50;background:var(--navy);border:0;color:#fff;box-shadow:0 4px 14px rgba(14,42,36,.3)}
+html.inapp body.adm main,html.inapp body.tch main{padding-top:10px}
+html.inapp #login.card{margin-top:24px}
+html.inapp body.tch .tabs{top:0}
+html.inapp .kchat{bottom:calc(82px + env(safe-area-inset-bottom))}
+
+/* ---- wrapper sections are flat so inner panels read as cards (no card inside a card) ---- */
+body.adm section.card,body.tch section.card,body.tch form.card#start{background:transparent;border:0!important;box-shadow:none;padding:2px 0 0;margin:0 0 14px;border-radius:0}
+body.tch form.card#start{background:var(--card);border:1px solid var(--line)!important;box-shadow:var(--shadow);padding:16px;border-radius:20px}
+body.adm .reqbox,body.tch .reqbox{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);box-shadow:var(--shadow);padding:14px}
+.reqbox.u45{background:var(--card)}
+body.adm section.card>h2,body.tch section.card>h2{margin:4px 2px 12px}
+/* quick actions as an app grid */
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.qa{min-height:56px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--blue) 7%,var(--card))!important;color:var(--ink)!important;font:700 .9rem inherit;font-family:inherit;text-align:left;cursor:pointer;box-shadow:none!important}
+.qa-main{background:var(--navy)!important;color:#fff!important;border-color:transparent}
+@media (max-width:700px){.quick{grid-template-columns:1fr 1fr}}
+/* lecturer home hero */
+.hello{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--grad);color:#fff;border-radius:20px;padding:16px 18px;margin:0 0 12px}
+.hello:has(#helloT:empty){display:none}
+.hello b{display:block;font-size:1.1rem}.hello span{opacity:.8;font-size:.88rem}
+.hello .btn{background:var(--gold)!important;color:var(--navy)!important}
+.weekbar{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 12px}
+.weekbar h3{margin:0 0 6px}
+.ttbox{border:1.5px dashed var(--line)!important;border-radius:16px;background:transparent}
+body.tch .tpanel{display:block}
+/* docks: win over earlier gradient rules */
+@media (max-width:700px){
+  body.adm .anav button.on,body.adm .anav .on,body.tch .ttabs button.on,body.tch #tabs button.on{background:var(--gold)!important;color:var(--navy)!important;box-shadow:none!important}
+  body.adm .anav button,body.tch .ttabs button{background:transparent}
+  body.adm .anav button.on{background:var(--gold)!important}
+}
+/* small tidy-ups */
+.badge{border-radius:999px}
+hr{border:0;border-top:1px solid var(--line)}
+@media (max-width:700px){html.inapp body.adm main{padding-top:58px}}
+body.adm h3,body.tch h3{margin-top:16px}
+body.adm .reqbox h3:first-child,body.tch .reqbox h3:first-child{margin-top:0}
+/* desktop lecturer tab bar: sits above the content instead of on top of it */
+@media (min-width:701px){
+  body.tch .ttabs{position:sticky;top:8px;margin:14px 0 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+  body.tch .ttabs button.on{background:var(--navy)!important;color:#fff!important}
+}
+input[type=file]{padding:8px;min-height:0}
+input[type=file]::file-selector-button{border:0;border-radius:10px;background:color-mix(in srgb,var(--blue) 14%,var(--card));color:var(--blue);font-weight:700;padding:9px 14px;margin-right:12px;cursor:pointer}

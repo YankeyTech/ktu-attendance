@@ -436,7 +436,7 @@ function renderRows() {
   for (const r of list.slice(0, rowLimit)) {
     const tr = document.createElement("tr"); tr.className = "rowin" + (openRows.has(r.id) ? " open" : "");
     tr.addEventListener("click", (e) => { if (e.target.closest("button")) return; tr.classList.toggle("open"); if (tr.classList.contains("open")) openRows.add(r.id); else openRows.delete(r.id); });
-    tr.style.background = r.in_range ? "#d9f2dd" : "#f9d6d6"; tr.style.color = "#1a1a1a";
+    tr.classList.add(r.in_range ? "rin" : "rout"); tr.dataset.ini = String(r.student_name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
     for (const c of [nameCell(r), r.index_number, r.programme, r.level || "-", fmtTime(r.checked_in_at), Math.round(r.distance_m) + " m", trustBadge(r), noteOf(r)]) {
       const td = document.createElement("td"); if (c instanceof Node) td.appendChild(c); else td.textContent = c; tr.appendChild(td);
     }

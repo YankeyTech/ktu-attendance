@@ -456,3 +456,72 @@ function help45() {
     if (r.error) { st.textContent = r.error.message; st.className = "msg bad"; return; } on = !on; draw();
   });
 })();
+
+// ---- Update 56: Suspicious tab, farthest check-ins with a button on every row ----
+(function () {
+  let items = [], limit = 30, loading = false;
+  const box = document.getElementById("farBox"); if (!box) return;
+  const dist = (m) => m == null ? "Location off" : m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.round(m) + " m";
+  const ini = (n) => String(n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+  async function fetchFar() {
+    if (loading) return; loading = true; const msg = document.getElementById("farMsg"); msg.textContent = "Loading…"; msg.className = "msg";
+    try {
+      const cls = Object.fromEntries((typeof classes !== "undefined" ? classes : []).map((c) => [c.id, c]));
+      const r = await sb.from("attendance").select("id,session_id,index_number,student_name,programme,level,distance_m,in_range,checked_in_at,gps_flag,manual,note").gt("distance_m", 0).order("distance_m", { ascending: false }).limit(250);
+      const att = (r.data || []).filter((a) => a.distance_m != null), key = (s, i) => s + "|" + i, have = new Set(att.map((a) => key(a.session_id, a.index_number)));
+      const out = [];
+      for (const a of att) {
+        const c = cls[a.session_id] || {};
+        out.push({ kind: "checkin", id: a.id, name: a.student_name, index: a.index_number, prog: a.programme, level: a.level, d: a.distance_m, inside: !!a.in_range, at: a.checked_in_at, course: c.course, owner: c._owner, note: a.note, manual: a.manual, flag: a.gps_flag, state: a.in_range ? "ok" : "outside" });
+      }
+      for (const { x, c } of (typeof susRows !== "undefined" ? susRows : [])) {
+        if (have.has(key(x.session_id, x.index_number)) && x.status === "allowed") continue;
+        out.push({ kind: "attempt", id: x.id, name: x.student_name, index: x.index_number, prog: x.programme, level: x.level, d: x.distance_m, inside: false, at: x.at, course: c.course, owner: c._owner, state: x.status === "pending" ? "pending" : x.status === "rejected" ? "rejected" : "ok", reason: x.reason || "shared", other: x.device_name ? x.device_name + (x.device_index ? " (" + x.device_index + ")" : "") : "" });
+      }
+      items = out; msg.textContent = ""; draw();
+    } catch (e) { msg.textContent = "Could not load: " + (e && e.message || e); msg.className = "msg bad"; } finally { loading = false; }
+  }
+  function filtered() {
+    const st = document.getElementById("farState").value, mn = Number(document.getElementById("farMin").value), q = document.getElementById("farQ").value.trim().toLowerCase();
+    return items.filter((i) => (!st || i.state === st) && (i.d == null ? mn === 0 || i.reason === "nolocation" : i.d >= mn) && (!q || [i.name, i.index, i.course, i.owner, i.prog].join(" ").toLowerCase().includes(q)))
+      .sort((a, b) => (b.state === "pending") - (a.state === "pending") || (b.d == null ? 1e12 : b.d) - (a.d == null ? 1e12 : a.d));
+  }
+  async function act(it, action, btn) {
+    btn.disabled = true;
+    const r = it.kind === "attempt" ? await sb.rpc("admin_review_attempt", { p_id: it.id, p_action: action }) : await sb.rpc("admin_review_checkin", { p_id: it.id, p_action: action });
+    if (r.error || (r.data && r.data.error)) { btn.disabled = false; toast(r.error ? (/function|schema cache/i.test(r.error.message) ? "Run upgrade48.sql in Supabase first." : r.error.message) : r.data.error); return; }
+    toast("Saved."); try { if (typeof load === "function") await load(); if (typeof loadSus === "function") await loadSus(); } catch (e) { /* ignore */ } fetchFar();
+  }
+  function draw() {
+    const list = filtered(); box.textContent = "";
+    if (!list.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Nothing matches. Students who check in far from their class will appear here."; box.appendChild(p); }
+    for (const it of list.slice(0, limit)) {
+      const card = document.createElement("div"); card.className = "far " + (it.state === "pending" ? "wait" : it.state === "rejected" ? "rej" : it.inside ? "in" : "out");
+      const av = document.createElement("div"); av.className = "fav"; av.textContent = ini(it.name);
+      const mid = document.createElement("div"); mid.className = "fmid";
+      const n = document.createElement("b"); n.textContent = (it.name || "-") + " (" + it.index + ")";
+      const s1 = document.createElement("span"); s1.textContent = [it.course, it.owner].filter(Boolean).join(" · ");
+      const s2 = document.createElement("span"); s2.textContent = [it.prog, it.level, it.at ? fmt(it.at) : ""].filter(Boolean).join(" · ");
+      const chips = document.createElement("div"); chips.className = "fchips";
+      const chip = (t, c) => { const e = document.createElement("span"); e.className = "fchip " + c; e.textContent = t; chips.appendChild(e); };
+      chip(it.state === "pending" ? "Waiting" : it.state === "rejected" ? "Rejected" : it.kind === "checkin" ? (it.inside ? "Counted inside" : "Marked outside") : "Approved", it.state === "pending" ? "w" : it.state === "rejected" ? "r" : it.inside ? "g" : "o");
+      if (it.reason === "nolocation") chip("Location off", "o"); else if (it.reason === "shared") chip("Shared phone" + (it.other ? ": " + it.other : ""), "o");
+      if (it.manual && it.note) chip(it.note, "n"); if (it.flag) chip(it.flag, "n");
+      mid.append(n, s1, s2, chips);
+      const dd = document.createElement("div"); dd.className = "fdist"; dd.textContent = dist(it.d);
+      const acts = document.createElement("div"); acts.className = "facts";
+      const mk = (label, cls2, action, off) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn " + cls2; b.textContent = label; b.disabled = !!off; b.addEventListener("click", () => act(it, action, b)); acts.appendChild(b); };
+      if (it.kind === "attempt") { mk("Allow", "ok", "allow"); mk("Add as outside", "quiet", "outside"); mk("Reject", "quiet danger", "reject", it.state === "rejected"); }
+      else { mk("Mark inside", "ok", "inside", it.inside); mk("Mark outside", "quiet", "outside", !it.inside); mk("Remove", "quiet danger", "remove"); }
+      card.append(av, mid, dd, acts); box.appendChild(card);
+    }
+    const more = document.getElementById("farMore"); more.hidden = list.length <= limit; more.textContent = "Show more (" + (list.length - limit) + " left)";
+  }
+  ["farState", "farMin"].forEach((id) => document.getElementById(id).addEventListener("change", () => { limit = 30; draw(); }));
+  document.getElementById("farQ").addEventListener("input", () => { limit = 30; draw(); });
+  document.getElementById("farMore").addEventListener("click", () => { limit += 30; draw(); });
+  document.getElementById("farX").addEventListener("click", () => downloadXlsx("Farthest check-ins", [{ name: "Check-ins", rows: [["Student", "Index number", "Course", "Lecturer", "Programme", "Level", "Distance (m)", "Status", "When"]].concat(filtered().map((i) => [i.name || "", i.index, i.course || "", i.owner || "", i.prog || "", i.level || "", i.d == null ? "location off" : Math.round(i.d), i.state, i.at ? fmt(i.at) : ""])) }]));
+  const orig = window.loadSus;
+  if (typeof orig === "function") window.loadSus = loadSus = async function () { await orig.apply(this, arguments); fetchFar(); };
+  document.querySelectorAll('[data-t="sus"]').forEach((b) => b.addEventListener("click", () => setTimeout(fetchFar, 50)));
+})();

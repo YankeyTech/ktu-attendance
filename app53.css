@@ -116,3 +116,39 @@ th{background:color-mix(in srgb,var(--blue) 7%,var(--card))!important;color:var(
 .rpt{backdrop-filter:blur(3px)}
 .waitbox{border:0;box-shadow:var(--shadow)}
 a{color:var(--blue)}
+
+/* ---- Suspicious: farthest check-ins as action cards ---- */
+.farbox{display:grid;gap:10px;margin:8px 0}
+.far{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 2px 8px rgba(20,40,90,.05);border-left:6px solid var(--bad)}
+.far.in{border-left-color:var(--ok)}.far.wait{border-left-color:var(--gold)}.far.rej{border-left-color:var(--mut);opacity:.85}
+.far .fav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--grad)}
+.far .fmid{min-width:0;display:grid;gap:1px}
+.far .fmid b{overflow-wrap:anywhere}.far .fmid span{font-size:.82rem;color:var(--mut);overflow-wrap:anywhere}
+.far .fdist{font-family:var(--display);font-weight:800;font-size:1.15rem;text-align:right;white-space:nowrap;color:var(--bad)}
+.far.in .fdist{color:var(--ok)}
+.fchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.fchip{padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:700;background:color-mix(in srgb,var(--mut) 14%,var(--card));color:var(--mut)}
+.fchip.g{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}.fchip.o,.fchip.r{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}.fchip.w{background:color-mix(in srgb,var(--gold) 28%,var(--card));color:#8a5a00}
+.far .facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.far .facts .btn{flex:1 1 120px;min-height:40px;margin:0}
+@media (max-width:520px){.far{grid-template-columns:40px minmax(0,1fr)}.far .fav{width:40px;height:40px}.far .fdist{grid-column:2;text-align:left;font-size:1.05rem}.far .facts .btn{flex:1 1 30%;padding:6px}}
+
+/* ---- Lecturer live list: clean student cards ---- */
+#rows tr.rin,#rows tr.rout{background:var(--card)!important;color:var(--ink)!important;border:0!important;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+#rows tr.rin td:first-child{box-shadow:inset 5px 0 0 var(--ok)}
+#rows tr.rout td:first-child{box-shadow:inset 5px 0 0 var(--bad)}
+#rows tr td:first-child{padding-left:14px}
+#rows td:first-child>span{display:block}
+@media (max-width:700px){
+  #rows tr.rin,#rows tr.rout{padding:10px 12px 10px 16px;margin:0 0 8px;position:relative;box-shadow:inset 0 0 0 1px var(--line),0 2px 8px rgba(20,40,90,.05)}
+  #rows tr.rin::before,#rows tr.rout::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--ok)}
+  #rows tr.rout::before{background:var(--bad)}
+  #rows tr td:first-child{box-shadow:none!important;padding-left:0}
+  #rows tr.open td{border-top:1px solid var(--line);margin-top:2px}
+}
+@media (min-width:701px){
+  #rows tr.rin,#rows tr.rout{display:table-row}
+  #rows tr.rin td,#rows tr.rout td{border-bottom:1px solid var(--line);background:transparent!important;padding:10px 8px}
+  #rows tr.rout td:nth-child(6){color:var(--bad);font-weight:700}
+  #rows tr.rin td:nth-child(6){color:var(--ok);font-weight:700}
+}

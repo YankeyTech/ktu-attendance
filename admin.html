@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest-admin.webmanifest"><meta name="theme-color" content="#0b3d3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="KTU Admin"><link rel="apple-touch-icon" href="icons/admin-apple.png"><link rel="icon" type="image/png" href="icons/admin-192.png">
-<title>Admin | KTU check-in</title><link rel="stylesheet" href="style.css?v=17"><link rel="stylesheet" href="extra.css?v=55"><link rel="stylesheet" href="app53.css?v=2">
+<title>Admin | KTU check-in</title><link rel="stylesheet" href="style.css?v=17"><link rel="stylesheet" href="extra.css?v=55"><link rel="stylesheet" href="app53.css?v=3">
 <style>main{max-width:1000px}th[data-k]{cursor:pointer;user-select:none}.tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.tabs button{flex:1}.tabs .on{background:#004c84;color:#fff}.cred{background:#fff8d6;color:#222;border:1px solid #e0c200;border-radius:10px;padding:12px;margin:10px 0}.cred code{font-size:18px;font-weight:700}</style></head>
 <body class="adm"><main>
   <header class="top"><h1>Admin</h1><p id="who">KTU class check-in</p></header>
@@ -176,6 +176,10 @@
       <h3 class="ch3">Recent decisions</h3><div id="inDone"></div></section>
     <section id="t-sus" class="card" hidden><h2>Suspicious activity</h2>
       <p class="note">When a phone inside the class area tries to check in a second student, the lecturer gets a popup and the attempt is saved here. Weak or repeated GPS readings are listed below it.</p>
+      <h3 class="ch3">Farthest check-ins and requests</h3>
+      <p class="note">The students furthest from their class come first. Use the buttons on each one to allow, add as outside, reject or remove, even after a decision was made.</p>
+      <div class="bar"><select id="farState"><option value="">All</option><option value="pending">Waiting for a decision</option><option value="outside">Outside the class area</option><option value="ok">Approved</option><option value="rejected">Rejected</option></select><select id="farMin"><option value="0">Any distance</option><option value="100">Over 100 m</option><option value="500">Over 500 m</option><option value="1000">Over 1 km</option><option value="5000">Over 5 km</option></select><input id="farQ" placeholder="Search student, index, course or lecturer"><button id="farX" class="btn quiet" type="button">Download (Excel)</button></div>
+      <p id="farMsg" class="msg" role="status"></p><div id="farBox" class="farbox"></div><button id="farMore" class="btn quiet" type="button" hidden>Show more</button>
       <h3 class="ch3">Unusual classes</h3>
       <p class="note">Classes with a burst of check-ins in one minute, mostly outside the class area, far above the lecturer's usual numbers, or open a long time with nobody.</p>
       <div class="bar"><select id="anoDays"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 3 months</option></select></div><div id="anoList"></div>
@@ -308,4 +312,4 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="chat.js?v=1"></script>
 <script src="shared.js?v=32"></script>
-<script src="programmes.js"></script><script src="config.js"></script><script src="edit53.js?v=2"></script><script src="admin.js?v=52"></script><script src="admin2.js?v=8"></script><script src="ui49.js?v=6"></script></body></html>
+<script src="programmes.js"></script><script src="config.js"></script><script src="edit53.js?v=2"></script><script src="admin.js?v=52"></script><script src="admin2.js?v=9"></script><script src="ui49.js?v=6"></script></body></html>

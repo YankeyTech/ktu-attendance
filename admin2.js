@@ -525,3 +525,66 @@ function help45() {
   if (typeof orig === "function") window.loadSus = loadSus = async function () { await orig.apply(this, arguments); fetchFar(); };
   document.querySelectorAll('[data-t="sus"]').forEach((b) => b.addEventListener("click", () => setTimeout(fetchFar, 50)));
 })();
+
+// ---- Update 60: who may use the student app (approved list + student accounts) ----
+(function () {
+  const host = document.getElementById("t-tools"); if (!host) return;
+  const card = el("div", "reqbox fold"); const h3 = el("h3"); h3.textContent = "Student app: who has access";
+  const status = el("p", "msg"); status.setAttribute("role", "status");
+  const how = el("p", "note"); how.textContent = "Paste your students here, one per line: index number, full name, programme, level (name, programme and level are optional; commas or tabs both work). Once a list exists, ONLY these index numbers can create an account in the app, and each can register once.";
+  const ta = el("textarea"); ta.rows = 5; ta.placeholder = "BT/ENG/22/1234, Ama Mensah, BSc Computer Science, Level 200";
+  const file = el("input"); file.type = "file"; file.accept = ".csv,.txt,.tsv"; file.setAttribute("aria-label", "Choose a CSV or text file");
+  const row = el("div", "row"), add = el("button", "btn"), clr = el("button", "btn quiet danger"); add.type = clr.type = "button"; add.textContent = "Add to approved list"; clr.textContent = "Clear the list";
+  row.append(add, clr);
+  const out = el("p", "msg"); out.setAttribute("role", "status");
+  const sh = el("h3"); sh.textContent = "Student accounts"; sh.style.marginTop = "14px";
+  const q = el("input"); q.placeholder = "Search name, index or email"; const list = el("div", "farbox");
+  card.append(h3, status, how, ta, file, row, out, sh, q, list); host.appendChild(card);
+  let accounts = [];
+  const say2 = (n, t, c) => { n.textContent = t; n.className = "msg " + (c || ""); };
+  async function counts() {
+    const r = await sb.rpc("admin_approved_count");
+    if (r.error) return say2(status, /function|schema cache/i.test(r.error.message) ? "Run upgrade50.sql in Supabase first." : r.error.message, "warn");
+    const c = r.data || {}; say2(status, (c.count ? "Approved list: " + c.count + " index numbers. Only these can register." : "No approved list yet, so ANYONE can create an account. Add your students below.") + "  Accounts: " + (c.accounts || 0) + ".", c.count ? "ok" : "warn");
+  }
+  function parse(text) {
+    const rows = [];
+    for (const line of text.split(/\r?\n/)) {
+      const p = line.split(/\t|,|;/).map((x) => x.trim().replace(/^"|"$/g, "")); if (!p[0] || /^index/i.test(p[0])) continue;
+      rows.push({ index: p[0], name: p[1] || "", programme: p[2] || "", level: p[3] || "" });
+    }
+    return rows;
+  }
+  file.addEventListener("change", () => { const f = file.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { ta.value = String(rd.result || ""); say2(out, "File loaded. Check it, then tap Add to approved list.", ""); }; rd.readAsText(f); });
+  add.addEventListener("click", async () => {
+    const rows = parse(ta.value); if (!rows.length) return say2(out, "Nothing to add. Paste at least one index number.", "warn");
+    add.disabled = true; let done = 0, last = null;
+    for (let i = 0; i < rows.length; i += 500) { const r = await sb.rpc("admin_import_approved", { p_rows: rows.slice(i, i + 500) }); if (r.error || (r.data && r.data.error)) { say2(out, r.error ? r.error.message : r.data.error, "bad"); add.disabled = false; return; } done += r.data.count; last = r.data; }
+    add.disabled = false; ta.value = ""; say2(out, "Added " + done + " index numbers. The list now has " + (last ? last.total : "") + ".", "ok"); counts(); loadAcc();
+  });
+  clr.addEventListener("click", async () => {
+    if (!confirm("Clear the whole approved list? Then anyone can register again until you add a new list. Existing accounts stay.")) return;
+    const r = await sb.rpc("admin_clear_approved"); say2(out, r.error ? r.error.message : "List cleared.", r.error ? "bad" : "ok"); counts();
+  });
+  async function loadAcc() {
+    const r = await sb.rpc("admin_student_accounts"); if (r.error) { list.textContent = ""; return; } accounts = r.data || []; draw();
+  }
+  function draw() {
+    const s = q.value.trim().toLowerCase(); list.textContent = "";
+    const rows = accounts.filter((a) => !s || [a.full_name, a.index_number, a.email].join(" ").toLowerCase().includes(s)).slice(0, 60);
+    if (!rows.length) { const p = el("p", "note"); p.textContent = "No accounts to show."; list.appendChild(p); }
+    for (const a of rows) {
+      const c = el("div", "far " + (a.blocked ? "rej" : a.approved ? "in" : "wait")); const av = el("div", "fav"); av.textContent = String(a.full_name || "?").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+      const mid = el("div", "fmid"); const n = el("b"); n.textContent = a.full_name + " (" + a.index_number + ")"; const s1 = el("span"); s1.textContent = a.email || ""; const s2 = el("span"); s2.textContent = [a.programme, a.level, a.phone, fmt(a.created_at)].filter(Boolean).join(" · ");
+      const chips = el("div", "fchips"); const ch = (t, k) => { const e = el("span", "fchip " + k); e.textContent = t; chips.appendChild(e); }; if (a.blocked) ch("Blocked", "r"); else if (!a.approved) ch("Not on the approved list", "w"); else ch("Approved", "g");
+      mid.append(n, s1, s2, chips); const acts = el("div", "facts");
+      const bl = el("button", "btn quiet"); bl.type = "button"; bl.textContent = a.blocked ? "Unblock" : "Block";
+      bl.addEventListener("click", async () => { bl.disabled = true; const r = await sb.rpc("admin_block_student_account", { p_user: a.user_id, p_block: !a.blocked }); toast(r.error ? r.error.message : (a.blocked ? "Unblocked." : "Blocked.")); loadAcc(); });
+      const del = el("button", "btn quiet danger"); del.type = "button"; del.textContent = "Delete account";
+      del.addEventListener("click", async () => { if (!confirm("Delete the account of " + a.full_name + " (" + a.index_number + ")? The real student can then register again. Their past attendance is kept.")) return; del.disabled = true; const r = await sb.rpc("admin_delete_student_account", { p_user: a.user_id }); toast(r.error ? r.error.message : (r.data && r.data.error) || "Account deleted."); loadAcc(); counts(); });
+      acts.append(bl, del); c.append(av, mid, el("div"), acts); list.appendChild(c);
+    }
+  }
+  q.addEventListener("input", draw);
+  document.querySelectorAll('[data-t="tools"]').forEach((b) => b.addEventListener("click", () => setTimeout(() => { counts(); loadAcc(); }, 60)));
+})();

@@ -53,7 +53,7 @@ async function refreshAuth() {
   const { data: { session } } = await sb.auth.getSession();
   $("login").hidden = !!session;
   $("app").hidden = !session;
-  $("who").textContent = session ? "Loading..." : "KTU class check-in";
+  $("who").textContent = session ? "Loading..." : "Present · Lecturer";
   if (session) {
     const { data: pr } = await sb.from("profiles").select("role,must_change,active,full_name,alerts_by_admin,perms").eq("id", session.user.id).single();
     if (pr && pr.must_change) return location.replace("change-password.html");

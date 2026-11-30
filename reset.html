@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset password - Present</title>
+<style>
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#eef2f9;margin:0;color:#14213a}
+.top{background:linear-gradient(135deg,#1f5fd6,#0e9ab5);color:#fff;padding:22px 18px;border-radius:0 0 22px 22px;font-size:1.3rem;font-weight:800}
+main{max-width:420px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(20,40,90,.1)}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:.9rem}
+input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #d9e1ef;border-radius:12px;font-size:1rem}
+button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#1f5fd6,#0e9ab5);color:#fff;font-weight:700;font-size:1rem}
+button:disabled{opacity:.6}
+#msg{margin-top:12px;font-weight:600}.bad{color:#d0362e}.ok{color:#119a69}
+</style></head><body>
+<div class="top"><img src="icons/logo.svg" alt="" width="30" height="30" style="vertical-align:middle;border-radius:8px;margin-right:10px">Present</div>
+<main><div class="card">
+<h2 style="margin-top:0">Choose a new password</h2>
+<form id="f" hidden>
+<label for="a">New password</label><input id="a" type="password" minlength="6" autocomplete="new-password" required>
+<label for="b">Repeat new password</label><input id="b" type="password" minlength="6" autocomplete="new-password" required>
+<button id="go" type="submit">Save password</button>
+</form>
+<p id="msg">Checking your link…</p>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const sb = supabase.createClient("https://fltsxzfnhktlssnevaca.supabase.co", "sb_publishable_F9fsPQCZWMjBbxPG9MMPCg_nFuuU5Hq");
+const msg = document.getElementById("msg"), f = document.getElementById("f");
+function say(t, c) { msg.textContent = t; msg.className = c || ""; }
+let ready = false;
+sb.auth.onAuthStateChange((ev, s) => { if (s && (ev === "PASSWORD_RECOVERY" || ev === "SIGNED_IN") && !ready) { ready = true; f.hidden = false; say(""); } });
+setTimeout(() => { if (!ready) say("This link is not valid or has expired. Go back to the app and ask for a new reset email.", "bad"); }, 4000);
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const a = document.getElementById("a").value, b = document.getElementById("b").value;
+  if (a.length < 6) return say("Use at least 6 characters.", "bad");
+  if (a !== b) return say("The two passwords do not match.", "bad");
+  document.getElementById("go").disabled = true;
+  const { error } = await sb.auth.updateUser({ password: a });
+  document.getElementById("go").disabled = false;
+  if (error) return say(error.message, "bad");
+  f.hidden = true; say("Password changed. Open the Present app and log in with your new password.", "ok");
+  await sb.auth.signOut();
+});
+</script></body></html>

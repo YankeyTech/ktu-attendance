@@ -130,3 +130,10 @@ body.adm .reqbox h3:first-child,body.tch .reqbox h3:first-child{margin-top:0}
 }
 input[type=file]{padding:8px;min-height:0}
 input[type=file]::file-selector-button{border:0;border-radius:10px;background:color-mix(in srgb,var(--blue) 14%,var(--card));color:var(--blue);font-weight:700;padding:9px 14px;margin-right:12px;cursor:pointer}
+
+/* ---- brand ---- */
+.top h1::before{content:"";display:inline-block;width:30px;height:30px;margin-right:10px;vertical-align:-8px;background:url(icons/logo.svg) center/contain no-repeat;border-radius:8px}
+.brandblock{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;margin:4px 0 14px}
+.brandblock img{border-radius:20px;box-shadow:0 10px 26px rgba(14,42,36,.25);margin-bottom:8px}
+.brandblock b{font-size:1.5rem;font-weight:800;letter-spacing:-.6px;color:var(--ink)}
+.brandblock span{color:var(--mut);font-size:.9rem}

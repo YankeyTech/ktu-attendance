@@ -1,12 +1,12 @@
 {
   "id": "./teacher.html",
-  "name": "KTU Class Check-in (Lecturer)",
-  "short_name": "KTU Lecturer",
+  "name": "Present: Class Attendance (Lecturer)",
+  "short_name": "Present",
   "start_url": "./teacher.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7fb",
-  "theme_color": "#004c84",
+  "background_color": "#f6f3ec",
+  "theme_color": "#0e2a24",
   "icons": [
     {
       "src": "icons/app-192.png",
@@ -28,5 +28,6 @@
     }
   ],
   "lang": "en",
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "description": "Attendance, verified. Location-checked class check-in for Koforidua Technical University."
 }

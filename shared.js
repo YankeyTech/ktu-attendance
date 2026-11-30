@@ -471,7 +471,7 @@ async function showAnnouncements(sb, box) {
   go.type = no.type = "button"; go.className = "btn"; no.className = "btn quiet"; no.textContent = "Not now";
   bar.append(txt, go, no); document.body.appendChild(bar);
   no.addEventListener("click", () => { bar.hidden = true; try { localStorage.setItem("ktu_install_no", "1"); } catch (e) {} });
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ev = e; txt.textContent = "Install KTU check-in on your phone for quick access."; go.textContent = "Install app"; go.hidden = false; bar.hidden = false; });
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ev = e; txt.textContent = "Install Present on your phone for quick access."; go.textContent = "Install app"; go.hidden = false; bar.hidden = false; });
   go.addEventListener("click", async () => { if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) {} ev = null; bar.hidden = true; });
   window.addEventListener("appinstalled", () => { bar.hidden = true; });
   // iPhone and iPad have no install button: show the steps instead.

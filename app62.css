@@ -1,11 +1,11 @@
 /* app62.css: premium app look for the lecturer and admin pages (same identity as the student app). Loaded last. */
 :root{
-  --blue:#1b7a5e;--blue2:#2aa384;--on-blue:#fff;--ink:#13201c;--mut:#5f6f69;--paper:#f6f3ec;--card:#fff;--line:#e7e1d3;
-  --ok:#17a06a;--warn:#c47a00;--bad:#d9433b;--gold:#ffb84d;--navy:#0e2a24;
-  --grad:linear-gradient(135deg,#0e2a24 0%,#17604c 100%);--shadow:0 1px 2px rgba(14,42,36,.05),0 8px 22px rgba(14,42,36,.07);
+  --blue:#1f4fe0;--blue2:#3b7bff;--on-blue:#fff;--ink:#0f1a3a;--mut:#5b6a8c;--paper:#f4f6fb;--card:#fff;--line:#e3e8f4;
+  --ok:#12a672;--warn:#d98200;--bad:#e0463e;--gold:#ff8a1f;--navy:#0b1f5c;
+  --grad:linear-gradient(135deg,#0b1f5c 0%,#2f63f2 100%);--shadow:0 1px 2px rgba(11,31,92,.05),0 8px 22px rgba(11,31,92,.07);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#3fc79c;--blue2:#2aa384;--on-blue:#06130f;--ink:#e9f2ee;--mut:#9db0a8;--paper:#0c1411;--card:#131d19;--line:#24312c;--ok:#4fd6a0;--warn:#f0b050;--bad:#ff8a80;--navy:#0b1613;--grad:linear-gradient(135deg,#0b1613 0%,#12493a 100%);--shadow:none}}
-:root[data-theme="dark"]{--blue:#3fc79c;--blue2:#2aa384;--on-blue:#06130f;--ink:#e9f2ee;--mut:#9db0a8;--paper:#0c1411;--card:#131d19;--line:#24312c;--ok:#4fd6a0;--warn:#f0b050;--bad:#ff8a80;--navy:#0b1613;--grad:linear-gradient(135deg,#0b1613 0%,#12493a 100%);--shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#7ea4ff;--blue2:#3b7bff;--on-blue:#071030;--ink:#e8eeff;--mut:#9aa8cf;--paper:#0a1128;--card:#131c33;--line:#22304f;--ok:#45d6a0;--warn:#f0b050;--bad:#ff8a80;--navy:#081545;--grad:linear-gradient(135deg,#081545 0%,#1b3fc0 100%);--shadow:none}}
+:root[data-theme="dark"]{--blue:#7ea4ff;--blue2:#3b7bff;--on-blue:#071030;--ink:#e8eeff;--mut:#9aa8cf;--paper:#0a1128;--card:#131c33;--line:#22304f;--ok:#45d6a0;--warn:#f0b050;--bad:#ff8a80;--navy:#081545;--grad:linear-gradient(135deg,#081545 0%,#1b3fc0 100%);--shadow:none}
 
 html,body{background:var(--paper);color:var(--ink)}
 body.adm,body.tch{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
@@ -55,12 +55,12 @@ th{background:color-mix(in srgb,var(--mut) 10%,var(--card))!important}
 
 /* ---- bottom docks (lecturer .ttabs, admin .anav): flat, full width, no gap ---- */
 @media (max-width:700px){
-  body.tch .ttabs,.anav{left:0!important;right:0!important;bottom:0!important;border:0!important;border-radius:22px 22px 0 0!important;background:var(--navy)!important;backdrop-filter:none!important;box-shadow:0 -6px 24px rgba(14,42,36,.25)!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;gap:4px}
+  body.tch .ttabs,.anav{left:0!important;right:0!important;bottom:0!important;border:0!important;border-radius:22px 22px 0 0!important;background:var(--navy)!important;backdrop-filter:none!important;box-shadow:0 -6px 24px rgba(11,31,92,.25)!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;gap:4px}
   body.tch .ttabs button,.anav button{color:rgba(255,255,255,.72)!important;border-radius:16px;min-height:52px}
   body.tch .ttabs button.on,.anav button.on,.ttabs button.on,.anav .on{background:var(--gold)!important;color:var(--navy)!important;box-shadow:none!important}
   body.tch .ttabs button:hover,.anav button:hover{background:rgba(255,255,255,.08)}
   body.tch .ttabs button.on:hover{background:var(--gold)!important}
-  body.tch .stickybar{left:0!important;right:0!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;border-radius:18px 18px 0 0!important;background:var(--card);border:0;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(14,42,36,.12)!important}
+  body.tch .stickybar{left:0!important;right:0!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;border-radius:18px 18px 0 0!important;background:var(--card);border:0;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(11,31,92,.12)!important}
   body.adm,body.tch{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   body.adm main,body.tch main{padding:0 12px 24px}
   body.adm .top,body.tch .top{margin:0 -12px 10px}
@@ -85,7 +85,7 @@ body.tch .tabs{background:var(--paper)}
 html.inapp .a11y,html.inapp .a11ymenu,html.inapp .pwa-install,html.inapp .totop{display:none!important}
 html.inapp body.adm .top,html.inapp body.tch .top{background:none!important;min-height:0;height:0;padding:0!important;margin:0!important;overflow:visible;box-shadow:none!important;border-radius:0!important}
 html.inapp .top h1,html.inapp .top p,html.inapp .top>a{display:none!important}
-html.inapp .hsearch{position:fixed!important;top:8px;right:12px;z-index:50;background:var(--navy);border:0;color:#fff;box-shadow:0 4px 14px rgba(14,42,36,.3)}
+html.inapp .hsearch{position:fixed!important;top:8px;right:12px;z-index:50;background:var(--navy);border:0;color:#fff;box-shadow:0 4px 14px rgba(11,31,92,.3)}
 html.inapp body.adm main,html.inapp body.tch main{padding-top:10px}
 html.inapp #login.card{margin-top:24px}
 html.inapp body.tch .tabs{top:0}
@@ -134,6 +134,6 @@ input[type=file]::file-selector-button{border:0;border-radius:10px;background:co
 /* ---- brand ---- */
 .top h1::before{content:"";display:inline-block;width:30px;height:30px;margin-right:10px;vertical-align:-8px;background:url(icons/logo.svg) center/contain no-repeat;border-radius:8px}
 .brandblock{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;margin:4px 0 14px}
-.brandblock img{border-radius:20px;box-shadow:0 10px 26px rgba(14,42,36,.25);margin-bottom:8px}
+.brandblock img{border-radius:20px;box-shadow:0 10px 26px rgba(11,31,92,.25);margin-bottom:8px}
 .brandblock b{font-size:1.5rem;font-weight:800;letter-spacing:-.6px;color:var(--ink)}
 .brandblock span{color:var(--mut);font-size:.9rem}

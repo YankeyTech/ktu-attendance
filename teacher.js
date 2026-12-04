@@ -286,15 +286,18 @@ function sharedIndexes(data) {
 let phoneQ = [], phoneSeen = new Set(), phoneHidden = false;
 let phoneAll = [];
 async function loadBlocked() {
-  if (!current) { $("phonePop").hidden = true; return; }
-  const { data, error } = await sb.from("blocked_attempts").select("*").eq("session_id", current.id).order("at").limit(200);
+  // With no class open on screen, still watch for waiting students in the lecturer's own classes, so the pop-up appears anywhere in the page.
+  if (!current && (typeof role !== "undefined" && role === "admin")) { $("phonePop").hidden = true; return; }
+  let bq = sb.from("blocked_attempts").select("*").order("at").limit(200);
+  bq = current ? bq.eq("session_id", current.id) : bq.eq("status", "pending");
+  const { data, error } = await bq;
   if (error || !data) return; // the table only exists after upgrade19.sql
   phoneAll = data;
   let fresh = false;
   const pend = data.filter((b) => b.status === "pending");
   for (const b of pend) if (!phoneSeen.has(b.id)) { phoneSeen.add(b.id); fresh = true; }
   phoneQ = pend;
-  if (fresh) { phoneHidden = false; if (isOpen() && !adminHandles()) beep(0.25); }
+  if (fresh) { phoneHidden = false; if ((!current || isOpen()) && !adminHandles()) beep(0.25); }
   showPhonePop(); renderPhoneAlerts(); updateAlerts();
 }
 function phoneText(b) {
@@ -1061,6 +1064,7 @@ function beep(len) {
     o.start(t); o.stop(t + len + 0.05);
   } catch (e) {}
 }
+setInterval(() => { if (!current && !document.hidden && $("app") && !$("app").hidden) loadBlocked(); }, 8000);
 setInterval(() => {
   if (!$("proj").hidden) updateProj();
   const el = $("countdown");

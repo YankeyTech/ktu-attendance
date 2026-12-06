@@ -35,8 +35,8 @@ body.adm .reqbox,body.tch .reqbox{background:color-mix(in srgb,var(--gold) 10%,v
 .btn.big,#start{min-height:52px;font-size:1rem}
 
 /* ---- fields ---- */
-input,select,textarea{background:var(--card)!important;border:1.5px solid var(--line)!important;border-radius:14px;color:var(--ink);min-height:46px;box-sizing:border-box}
-input:focus,select:focus,textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:var(--card)!important;border:1.5px solid var(--line)!important;border-radius:14px;color:var(--ink);min-height:46px;box-sizing:border-box}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)!important}
 label{font-weight:700;color:var(--ink)}
 input[type=checkbox],input[type=radio]{min-height:0}
 

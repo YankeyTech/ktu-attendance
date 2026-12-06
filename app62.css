@@ -137,3 +137,4 @@ input[type=file]::file-selector-button{border:0;border-radius:10px;background:co
 .brandblock img{border-radius:20px;box-shadow:0 10px 26px rgba(11,31,92,.25);margin-bottom:8px}
 .brandblock b{font-size:1.5rem;font-weight:800;letter-spacing:-.6px;color:var(--ink)}
 .brandblock span{color:var(--mut);font-size:.9rem}
+.seg .segopt span{border-radius:12px}

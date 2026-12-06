@@ -138,3 +138,29 @@ input[type=file]::file-selector-button{border:0;border-radius:10px;background:co
 .brandblock b{font-size:1.5rem;font-weight:800;letter-spacing:-.6px;color:var(--ink)}
 .brandblock span{color:var(--mut);font-size:.9rem}
 .seg .segopt span{border-radius:12px}
+/* update 70: copy icon beside codes */
+.cpwrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%}
+.cpwrap[hidden]{display:none}
+.cpwrap .code,.cpwrap b{margin-top:0;margin-bottom:0}
+.cpbtn{flex:none;width:46px;height:46px;min-height:46px;padding:0;display:inline-grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--blue) 11%,var(--card));color:var(--blue);cursor:pointer;transition:transform .12s,background .15s}
+.cpbtn:hover{background:color-mix(in srgb,var(--blue) 20%,var(--card))}.cpbtn:active{transform:scale(.94)}
+.cpbtn:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:2px}
+.cpbtn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.proj .cpbtn{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.proj .cpbtn.done{background:var(--ok)}
+.pinbox .cpwrap{flex-wrap:nowrap}
+/* update 70: rows made only of buttons line up in an even grid */
+body.tch .row:not(:has(>:not(.btn,button,a))),body.adm .row:not(:has(>:not(.btn,button,a))){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:stretch;flex-direction:initial}
+body.tch .row:not(:has(>:not(.btn,button,a)))>*,body.adm .row:not(:has(>:not(.btn,button,a)))>*{flex:none!important;width:100%;min-width:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+/* update 70: popups scroll safely on short screens and the page behind stays still */
+.rvpc,.rptc,.accbox{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rpt>.rptc{max-height:92vh;max-height:92dvh}
+body>div[style*="inset:0"]{overflow-y:auto;overscroll-behavior:contain}
+body>div[style*="inset:0"]>*{margin-top:auto!important;margin-bottom:auto!important;max-width:100%}
+.rvpop,.accov,.rpt,.proj,.qrfs,.cc,.asheet{overscroll-behavior:contain}
+.rvpop{overflow-y:auto}.rvpop>.rvpc{margin:auto}
+html.lock70,html.lock70 body{overflow:hidden!important}
+@media (max-width:700px){.a11y{width:38px;height:38px;font-size:.85rem;opacity:.72}.a11y:hover,.a11y:focus-visible{opacity:1}}
+@media (max-height:480px) and (orientation:landscape){.proj{overflow-y:auto;flex-wrap:nowrap;align-items:center;gap:3vw}.proj .projl canvas{max-width:36vw;max-height:80vh;width:auto}.proj .projr{max-width:54vw;min-width:0}.proj .projc{font-size:clamp(1.1rem,3vw,1.8rem)}.proj .cpbtn{width:48px;height:48px}.proj .code{font-size:clamp(1.8rem,5vw,3rem)}}
+body.tch .ttabs button,body.adm .anav button{overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
+@media (max-width:360px){body.tch .ttabs button,body.adm .anav button{font-size:.72rem;padding-left:2px;padding-right:2px;letter-spacing:-.01em}}

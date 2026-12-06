@@ -491,3 +491,24 @@ async function showAnnouncements(sb, box) {
   window.addEventListener("scroll", upd, { passive: true }); upd();
   b.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); const h = document.querySelector("h1,h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } });
 })();
+
+// ---- Update 70: lock the page behind any open pop-up so only the pop-up scrolls ----
+(function scrollLock70() {
+  var raf = 0;
+  function overlayOpen() {
+    var kids = document.body ? document.body.children : [];
+    for (var i = 0; i < kids.length; i++) {
+      var e = kids[i];
+      if (e.hidden || /^(SCRIPT|STYLE|LINK)$/.test(e.tagName)) continue;
+      var cs = getComputedStyle(e);
+      if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+      var r = e.getBoundingClientRect();
+      if (r.width >= innerWidth * 0.9 && r.height >= innerHeight * 0.9 && !/^(HEADER|NAV)$/.test(e.tagName)) return true;
+    }
+    return false;
+  }
+  function sync() { raf = 0; try { document.documentElement.classList.toggle("lock70", overlayOpen()); } catch (e) { /* ignore */ } }
+  function queue() { if (!raf) raf = requestAnimationFrame(sync); }
+  function start() { new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "style", "class"] }); queue(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

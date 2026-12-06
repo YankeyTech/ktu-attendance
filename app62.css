@@ -164,3 +164,6 @@ html.lock70,html.lock70 body{overflow:hidden!important}
 @media (max-height:480px) and (orientation:landscape){.proj{overflow-y:auto;flex-wrap:nowrap;align-items:center;gap:3vw}.proj .projl canvas{max-width:36vw;max-height:80vh;width:auto}.proj .projr{max-width:54vw;min-width:0}.proj .projc{font-size:clamp(1.1rem,3vw,1.8rem)}.proj .cpbtn{width:48px;height:48px}.proj .code{font-size:clamp(1.8rem,5vw,3rem)}}
 body.tch .ttabs button,body.adm .anav button{overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
 @media (max-width:360px){body.tch .ttabs button,body.adm .anav button{font-size:.72rem;padding-left:2px;padding-right:2px;letter-spacing:-.01em}}
+/* update 72: small tidy-ups */
+.course:empty,.note:empty,.msg:empty{display:none}
+body.tch:has(#stickybar:not([hidden])) .a11y{bottom:calc(150px + env(safe-area-inset-bottom))}

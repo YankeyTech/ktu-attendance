@@ -512,11 +512,3 @@ async function showAnnouncements(sb, box) {
   function start() { new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "style", "class"] }); queue(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
-
-// ---- Update 72: give unlabelled filter boxes a name for screen readers ----
-(function nameFilters72() {
-  var L = { flt: "Filter by class", gflt: "Filter by group", riskCourse: "Course", cfilter: "Filter by course", tfilter: "Filter by term", yfilter: "Filter by year", sfilter: "Filter by semester", anKind: "Analytics type", anDays: "Time range", purgeMonths: "Older than (months)", arole: "Role", bulkFile: "Choose a CSV or Excel file", fc: "Course", fp: "Programme" };
-  function generic() { var els = document.querySelectorAll("select,input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"); for (var i = 0; i < els.length; i++) { var e = els[i]; if (e.getAttribute("aria-label") || e.placeholder || (e.labels && e.labels.length)) continue; var t = "", n = e.previousElementSibling; if (n && /^(LABEL|SMALL|B|SPAN|H3|H4|P)$/.test(n.tagName)) t = (n.textContent || "").trim(); if (!t) { var o = e.options && e.options[0] ? e.options[0].textContent.trim() : ""; t = o || e.id.replace(/([A-Z])/g, " $1").toLowerCase(); } e.setAttribute("aria-label", t.slice(0, 60)); } }
-  function go() { for (var k in L) { var e = document.getElementById(k); if (e && !e.getAttribute("aria-label") && !(e.labels && e.labels.length)) e.setAttribute("aria-label", L[k]); } generic(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
-})();

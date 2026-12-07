@@ -1,6 +1,6 @@
 /* console66.css: desktop / laptop console layout for the admin and lecturer pages (sidebar + wide content).
    Phones and the Android app keep their own layouts. */
-@media (min-width:1000px){
+@media (min-width:1100px){
   html:not(.inapp) body:has(#app:not([hidden])){--sb:260px;background:var(--paper)}
   html:not(.inapp) body:has(#app:not([hidden])) main{max-width:none;width:auto;margin:0;padding:0 36px 48px calc(var(--sb) + 36px)}
   /* brand block, top of the sidebar */

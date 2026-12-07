@@ -448,7 +448,7 @@ function renderRows() {
     if (allowed("edit_checkins")) mk("Edit", () => editCheckin(r));
     mk(r.in_range ? "Mark outside" : "Accept", () => (r.in_range ? updateRec(r, { in_range: false, manual: true }) : acceptRec(r)));
     if (role !== "assistant") mk("Remove", () => removeRecord(r));
-    tr.appendChild(act); Array.from(tr.children).forEach((td, i) => { td.dataset.label = ROW_LABELS[i] || ""; }); body.appendChild(tr);
+    tr.appendChild(act); Array.from(tr.children).forEach((td, i) => { td.dataset.label = ROW_LABELS[i] || ""; }); tr.children[0].dataset.sub = [r.programme, r.level ? "Level " + r.level : ""].filter(Boolean).join(" \u00b7 "); body.appendChild(tr);
   }
   const inside = records.filter((r) => r.in_range).length, sc = records.filter((r) => r._shared).length;
   const open = new Date(current.closes_at) > new Date();
@@ -1226,7 +1226,7 @@ function fillFrom(s) {
   if (s.academic_year) $("tyear").value = s.academic_year; if (s.semester) $("tsem").value = s.semester;
   $("rot").checked = !!s.rotating; $("blk").checked = s.block_shared !== false; $("two").checked = !!s.two_point; $("late").value = s.late_after_min || "";
   if (s.radius_m) $("radius").value = s.radius_m;
-  showTab("home", true); $("start").scrollIntoView({ behavior: "smooth", block: "start" });
+  showTab("home", true); $("start").classList.remove("folded"); $("start").scrollIntoView({ behavior: "smooth", block: "start" });
   toast("Details loaded. Check them, then press Start check-in here.");
 }
 $("repeatLast").addEventListener("click", async () => {

@@ -164,3 +164,48 @@ html.lock70,html.lock70 body{overflow:hidden!important}
 @media (max-height:480px) and (orientation:landscape){.proj{overflow-y:auto;flex-wrap:nowrap;align-items:center;gap:3vw}.proj .projl canvas{max-width:36vw;max-height:80vh;width:auto}.proj .projr{max-width:54vw;min-width:0}.proj .projc{font-size:clamp(1.1rem,3vw,1.8rem)}.proj .cpbtn{width:48px;height:48px}.proj .code{font-size:clamp(1.8rem,5vw,3rem)}}
 body.tch .ttabs button,body.adm .anav button{overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
 @media (max-width:360px){body.tch .ttabs button,body.adm .anav button{font-size:.72rem;padding-left:2px;padding-right:2px;letter-spacing:-.01em}}
+/* update 72: small tidy-ups */
+.course:empty,.note:empty,.msg:empty{display:none}
+body.tch:has(#stickybar:not([hidden])) .a11y{bottom:calc(150px + env(safe-area-inset-bottom))}
+/* update 73: lists must never trap the finger — vertical swipes always scroll the page, only sideways swipes stay in the table */
+.table-wrap,body.adm .table-wrap,body.tch .table-wrap{overscroll-behavior-x:contain!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch}
+@media (max-width:999px){.table-wrap,body.adm .table-wrap,body.tch .table-wrap{max-height:none!important}}
+.scrollbox,.msgs,.cal,.vchart,.heat,.palette ul{overscroll-behavior-y:auto}
+/* update 73: live class first, start form folded while a class is open */
+#p-home.liveon{display:flex;flex-direction:column}
+#p-home.liveon>*{order:5}
+#p-home.liveon>#announceBox{order:0}#p-home.liveon>#hello{order:1}#p-home.liveon>#live{order:2}#p-home.liveon>#weekBox{order:6}#p-home.liveon>#start{order:7}
+#start.folded>*:not(h2){display:none!important}
+#start.folded>h2{display:flex;align-items:center;justify-content:space-between;margin:0;cursor:pointer;min-height:48px}
+#start.folded>h2::after{content:attr(data-hint);font:700 .85rem/1 inherit;font-family:inherit;color:var(--blue);background:color-mix(in srgb,var(--blue) 11%,var(--card));padding:10px 14px;border-radius:12px}
+#start h2[role=button]:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:3px;border-radius:8px}
+/* floating buttons step aside while scrolling so they never cover a student row */
+html.scrolling .kfab,html.scrolling .totop,html.scrolling .a11y{opacity:0!important;pointer-events:none;transition:opacity .12s}
+.kfab{width:48px;height:48px}.totop{width:44px;height:44px}
+/* update 73: in a live class on a phone the chat and scroll-to-top buttons only appear when needed (new message) so they never sit on a student's Check button */
+@media (max-width:700px){
+  body.tch:has(#live:not([hidden])) .kfab:not(.on):not(:has(.kbadge:not([hidden]))){display:none}
+  body.tch:has(#live:not([hidden])) .totop{display:none}
+}
+.hello span{color:rgba(255,255,255,.88)!important;opacity:1}
+#p-home.liveon #helloGo{display:none}
+/* update 73: no scrolling boxes inside the page on phones and tablets — the page itself scrolls, so a finger never gets stuck in a list */
+@media (max-width:999px){.scrollbox,#bpPeople.scrollbox{max-height:none!important;overflow:visible!important}}
+/* update 74: the live student table fits the laptop screen instead of hiding Distance, Confidence and Note behind the Actions column */
+@media (min-width:701px){
+  body.tch .table-wrap td,body.tch .table-wrap th{padding:10px 9px}
+  body.tch #rows td:nth-child(1){white-space:normal;min-width:140px;max-width:210px;overflow-wrap:anywhere}
+  body.tch #rows td:nth-child(2){white-space:nowrap}
+  body.tch #rows td:nth-child(3){white-space:normal;min-width:110px;max-width:150px;line-height:1.25;overflow-wrap:anywhere}
+  body.tch #rows td:nth-child(8){white-space:normal;min-width:70px;max-width:130px;overflow-wrap:anywhere}
+  body.tch #rows td:nth-child(n+4):nth-child(-n+7){white-space:nowrap}
+}
+/* update 74: tablets and small laptops — programme and level move under the student's name so Time, Distance, Confidence and Note stay visible */
+@media (min-width:701px) and (max-width:1399px){
+  table:has(#rows) thead th:nth-child(3),table:has(#rows) thead th:nth-child(4),#rows td:nth-child(3),#rows td:nth-child(4){display:none}
+  #rows td:nth-child(1)::after{content:attr(data-sub);display:block;margin-top:2px;font-size:.76rem;line-height:1.2;color:var(--mut);font-weight:500}
+  body.tch .table-wrap td,body.tch .table-wrap th{padding:9px 5px}
+  body.tch #rows td:nth-child(1){min-width:120px}
+  body.tch #rows td:nth-child(8){max-width:110px}
+  td.actcell,th.actth{position:static}
+}

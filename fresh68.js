@@ -1,7 +1,7 @@
 // Keeps an open page up to date: when a new version of the site is published, staff pages refresh themselves
 // (only while the tab is in the background) and every page shows an "Update" bar. Stops old pages showing old screen codes.
 (function () {
-  var V = "68", shown = false, staff = /teacher|admin/.test(location.pathname);
+  var V = null, shown = false, staff = /teacher|admin/.test(location.pathname);
   function bar() {
     if (shown) return; shown = true;
     var d = document.createElement("div");
@@ -14,11 +14,12 @@
     d.appendChild(t); d.appendChild(b); document.body.appendChild(d);
   }
   function newer() { if (shown) return; if (document.hidden && staff) { location.reload(); return; } bar(); }
-  function check() {
-    try {
-      fetch("version.json?ts=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.v && String(d.v) !== V) newer(); }).catch(function () {});
-    } catch (e) {}
+  // The version this page started with is whatever version.json says when the page loads; a later, different value means a newer site was published.
+  function get() {
+    try { return fetch("version.json?ts=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return d && d.v ? String(d.v) : null; }).catch(function () { return null; }); } catch (e) { return Promise.resolve(null); }
   }
-  setTimeout(check, 15000); setInterval(check, 180000);
+  function check() { get().then(function (v) { if (!v) return; if (V === null) { V = v; return; } if (v !== V) newer(); }); }
+  check();
+  setTimeout(check, 20000); setInterval(check, 180000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
 })();

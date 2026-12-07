@@ -167,3 +167,7 @@ body.tch .ttabs button,body.adm .anav button{overflow-wrap:normal!important;word
 /* update 72: small tidy-ups */
 .course:empty,.note:empty,.msg:empty{display:none}
 body.tch:has(#stickybar:not([hidden])) .a11y{bottom:calc(150px + env(safe-area-inset-bottom))}
+/* update 73: lists must never trap the finger — vertical swipes always scroll the page, only sideways swipes stay in the table */
+.table-wrap,body.adm .table-wrap,body.tch .table-wrap{overscroll-behavior-x:contain!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch}
+@media (max-width:999px){.table-wrap,body.adm .table-wrap,body.tch .table-wrap{max-height:none!important}}
+.scrollbox,.msgs,.cal,.vchart,.heat,.palette ul{overscroll-behavior-y:auto}
